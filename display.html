@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payroll Program - Display</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: linear-gradient(to right, #850101, #6D2B2C, #614041, #555556); 		
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: rgba(243, 214, 214, 0.232);
+      padding: 20px 40px;
+      border-radius: 15px;
+      border: 2px #333;
+      width: 500px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.74);
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    .details, .deductions {
+      text-align: left;
+      margin: 15px 0;
+    }
+    .deductions {
+      margin-top: 20px;
+    }
+    .bold {
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      font-size: 16px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>PAYROLL PROGRAM</h2>
+    <hr>
+    <div class="details">
+      <p><span class="bold">ID:</span> <span id="dispId"></span></p>
+      <p><span class="bold">NAME:</span> <span id="dispName"></span></p>
+      <p><span class="bold">POSITION:</span> <span id="dispPos"></span></p>
+      <p><span class="bold">RATE:</span> <span id="dispRate"></span></p>
+      <p><span class="bold">DAYS:</span> <span id="dispDays"></span></p>
+      <p><span class="bold">GROSS PAY:</span> <span id="gross"></span></p>
+    </div>
+
+    <div class="deductions">
+      <hr>
+      <h3>DEDUCTIONS</h3>
+      <p>SSS (5%): <span id="sss"></span></p>
+      <p>PAG-IBIG (3%): <span id="pagibig"></span></p>
+      <p>PHILHEALTH (2%): <span id="philhealth"></span></p>
+      <p>TAX (5%): <span id="tax"></span></p>
+      <p class="bold">TOTAL DEDUCTION: <span id="totalDeduction"></span></p>
+    </div>
+<hr>
+    <h3 style="color:rgba(244, 244, 244, 0.767);" class="bold">NET PAY: <span id="netPay"></span></h3>
+
+    <button id="backBtn">Back</button>
+  </div>
+
+  <script>
+    // Get values from localStorage
+    const empId = localStorage.getItem("empId");
+    const empName = localStorage.getItem("empName");
+    const empPos = localStorage.getItem("empPos");
+    const rate = parseFloat(localStorage.getItem("rate"));
+    const days = parseFloat(localStorage.getItem("days"));
+
+    // Computations
+    const gross = rate * days;
+    const sss = gross * 0.05;
+    const pagibig = gross * 0.03;
+    const philhealth = gross * 0.02;
+    const tax = gross * 0.05;
+    const totalDeduction = sss + pagibig + philhealth + tax;
+    const netPay = gross - totalDeduction;
+
+    // Display values
+    document.getElementById("dispId").textContent = empId;
+    document.getElementById("dispName").textContent = empName;
+    document.getElementById("dispPos").textContent = empPos;
+    document.getElementById("dispRate").textContent = rate.toFixed(2);
+    document.getElementById("dispDays").textContent = days;
+    document.getElementById("gross").textContent = gross.toFixed(2);
+    document.getElementById("sss").textContent = sss.toFixed(2);
+    document.getElementById("pagibig").textContent = pagibig.toFixed(2);
+    document.getElementById("philhealth").textContent = philhealth.toFixed(2);
+    document.getElementById("tax").textContent = tax.toFixed(2);
+    document.getElementById("totalDeduction").textContent = totalDeduction.toFixed(2);
+    document.getElementById("netPay").textContent = netPay.toFixed(2);
+
+    // Back button function
+    document.getElementById("backBtn").addEventListener("click", function() {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

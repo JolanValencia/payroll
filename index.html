@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">	
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+	<title> Payroll Program - INPUT</title>
+	<style> 
+		body { 
+		  font-family: 'Quicksand', sans-serif;
+		  background-image: linear-gradient(to right, #850101, #6D2B2C, #614041, #555556); 		
+		  display: flex;
+		  flex-direction: column;   
+		  justify-content: center;
+		  align-items: center;
+		  height: 100vh;
+		  padding: 30px;
+		  box-sizing: border-box;
+		}
+
+		.container {
+		  background: #8C8C8C;   
+		  padding: 25px 40px;
+		  border-radius: 15px;
+		  border: 3px solid black;
+		  box-shadow: 0 0 10px rgba(255, 255, 255, 0.74);
+		  width: 700px;
+		  margin-top: 20px; 
+		}
+
+		h2 {
+		  font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: #501616;
+      text-transform: uppercase;
+      text-shadow:
+        1px 1px 0 #a5a5a5,
+        2px 2px 0 #fe8e8e,
+        3px 3px 0 #bb3838,
+        4px 4px 0 #de1212,
+        5px 5px 0 #ff0000,
+        6px 6px 0 #020202,
+        7px 7px 0 #fffb00;
+      background: linear-gradient(to right, #eaeaea, #b81d24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+
+		.form-group {
+		  display: flex;
+		  justify-content: space-between;
+		  align-items: center;
+		  margin: 12px 0;
+		}
+
+		label {
+		  flex: 1;
+		  font-weight: bold;
+		  font-size: 24px;
+		}
+
+		input {
+		  flex: 2;
+		  padding: 15px;    
+		  font-size: 18px;  
+		  border: 2px solid black;
+		  border-radius: 10px;
+		  text-align: center;
+		}
+
+		button {
+		  width: 150px;
+		  padding: 12px;
+		  margin-top: 20px;
+		  font-size: 18px;
+		  font-weight: bold;
+		  background: white;
+		  color: black;
+		  border: 2px solid black;
+		  border-radius: 10px;
+      box-shadow: 0 0 10px rgba(245, 249, 5, 0.623);
+		  cursor: pointer;
+		  float: left;
+		}
+
+		button:hover {
+		  background: #ddd;
+		}
+	</style>
+</head>
+<body>
+  
+  <h2>GRC Payroll Program</h2>
+  
+  <div class="container">
+    <form id="payrollForm">
+      <div class="form-group">
+        <label>ID:</label>
+        <input type="text" id="empId" required>
+      </div>
+      <div class="form-group">
+        <label>Name:</label>
+        <input type="text" id="empName" required>
+      </div>
+      <div class="form-group">
+        <label>Position:</label>
+        <input type="text" id="empPos" required>
+      </div>
+	  <br>
+    <hr>
+	  <br>
+      <div class="form-group">
+        <label>Rate per Day:</label>
+        <input type="number" id="rate" required>
+      </div>
+      <div class="form-group">
+        <label>Days Worked:</label>
+        <input type="number" id="days" required>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+	
+  <script>
+	document.getElementById("payrollForm").addEventListener("submit", function(e) { 
+	  e.preventDefault();
+	
+	  const empId = document.getElementById ("empId").value;
+	  const empName = document.getElementById ("empName").value;
+	  const empPos = document.getElementById ("empPos").value;
+	  const rate = document.getElementById ("rate").value;
+	  const days = document.getElementById ("days").value;
+	
+	  localStorage.setItem("empId", empId);
+	  localStorage.setItem("empName", empName);
+	  localStorage.setItem("empPos", empPos);
+	  localStorage.setItem("rate", rate);
+	  localStorage.setItem("days", days);
+	
+	  window.location.href = "display.html";
+	});
+  </script>
+</body>
+</html>
